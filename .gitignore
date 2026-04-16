@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+Desktop.ini
+.AppleDouble
+.LSOverride
+
+# Swift
+.build/
+*.xcodeproj
+*.xcworkspace
+*.playground
+*.swp
+xcuserdata/
+
+# Rust
+target/
+**/*.rs.bk
+
+# Zig
+zig-cache/
+zig-out/
+**/.zig-cache/
+
+# Nix
+result*
+.direnv/
+.envrc
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln
+*.sdf

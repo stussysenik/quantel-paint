@@ -1,0 +1,36 @@
+[package]
+name = "qpaint"
+version = "0.1.0"
+edition = "2021"
+authors = ["MX.ZOU"]
+description = "A modern, clean-room Quantel Paintbox-inspired paint engine"
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+name = "qpaint"
+
+[dependencies]
+wgpu = "24.0"
+winit = "0.30"
+egui = "0.31"
+egui-wgpu = "0.31"
+egui-winit = "0.31"
+pollster = "0.4"
+bytemuck = { version = "1.21", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+log = "0.4"
+env_logger = "0.11"
+tokio = { version = "1.52.0", features = ["rt-multi-thread", "macros", "io-std", "io-util"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+clap = { version = "4.6.1", features = ["derive"] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.23"
+uniffi = { version = "0.28", features = ["tokio"] }
+
+[build-dependencies]
+uniffi = { version = "0.28", features = ["build"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
